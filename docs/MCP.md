@@ -4,14 +4,14 @@
 
 ## İstemciye ekleme
 
-Önce paketi [kaynaktan derleyin](index.md#kurulum). Ardından Claude Desktop için `claude_desktop_config.json`, Cursor için `.cursor/mcp.json` dosyasına ekleyin ve uygulamayı yeniden başlatın:
+Node.js 22.12 veya üzeri gerekir, ayrı bir kurulum adımı yoktur. Claude Desktop için `claude_desktop_config.json`, Cursor için `.cursor/mcp.json` dosyasına ekleyin ve uygulamayı yeniden başlatın:
 
 ```json
 {
   "mcpServers": {
     "ankara-open-data": {
-      "command": "node",
-      "args": ["/mutlak/yol/ankara-open-data-js/dist/mcp/index.js"]
+      "command": "npx",
+      "args": ["-y", "-p", "ankara-open-data-js", "ankara-mcp"]
     }
   }
 }
@@ -20,7 +20,7 @@
 Claude Code için:
 
 ```bash
-claude mcp add ankara-open-data -- node /mutlak/yol/ankara-open-data-js/dist/mcp/index.js
+claude mcp add ankara-open-data -- npx -y -p ankara-open-data-js ankara-mcp
 ```
 
 ## Örnek sorular

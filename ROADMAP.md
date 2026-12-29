@@ -8,8 +8,8 @@ Yayımlanan değişiklikler [CHANGELOG.md](CHANGELOG.md), mevcut metotlar [docs/
 - Önbellek, `Retry-After` destekli yeniden deneme, zaman aşımı, `AbortSignal`, şema doğrulama, `checkApiHealth`, `createMockClient` ve `toGeoJSON`.
 - `ankara-cli` (12 komut) ve `ankara-mcp` (6 araç).
 - CI, zamanlanmış canlı API testi, GitHub Pages ve Release Please iş akışları.
+- İlk npm yayını: `ankara-open-data-js@0.1.0`.
 
 ## v0.2.0 (Planlanan)
 
-- İlk npm yayını.
 - Belediye yeni resmi açık veri uçları yayımladığında kültür ve park gibi ek servis modülleri.

@@ -6,7 +6,7 @@ const siteUrl = "https://atacanymc.com.tr/ankara-open-data-js";
 const repoUrl = "https://github.com/AtaCanYmc/ankara-open-data-js";
 
 const docs = [
-    ["", "Getting started", "source install and first request"],
+    ["", "Getting started", "installation and first request"],
     ["ENDPOINTS/", "Endpoint reference", "all 19 methods with their upstream URLs"],
     ["EXAMPLES/", "Code examples", "arrivals, GeoJSON, cancellation, health checks, mock tests"],
     ["CONFIGURATION/", "Configuration", "cache, retry, timeouts, validation, and error classes"],

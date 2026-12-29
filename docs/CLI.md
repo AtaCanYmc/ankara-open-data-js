@@ -4,14 +4,14 @@
 
 ## Kurulum
 
-[Kaynaktan derledikten](index.md#kurulum) sonra depo dizininde komutu genel erişime açın:
+Node.js 22.12 veya üzeri gerekir.
 
 ```bash
-npm link
+npm install -g ankara-open-data-js
 ankara-cli --help
 ```
 
-Bağlantı kurmak istemezseniz `ankara-cli` yerine `node dist/cli/index.js` yazın.
+Kurmadan çalıştırmak için `ankara-cli` yerine `npx -p ankara-open-data-js ankara-cli` yazın.
 
 ## Komutlar
 
