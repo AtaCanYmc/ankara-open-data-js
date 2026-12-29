@@ -1,0 +1,5 @@
+# ankara-open-data-js (v0.1.0)
+- EGO API: https://egocptsrvand.ego.gov.tr/ & https://www.ego.gov.tr/
+- ASKI: https://www.aski.gov.tr/
+- ABB: https://www.ankara.bel.tr/
+- Repo: https://github.com/AtaCanYmc/ankara-open-data-js

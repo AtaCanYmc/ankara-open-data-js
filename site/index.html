@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Ana Sayfa — ankara-open-data-js</title>
+  <meta name="description" content="Ankara Open Data JS SDK, CLI ve MCP">
+  <link rel="canonical" href="https://atacanymc.github.io/ankara-open-data-js/">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.svg" alt="ankara-open-data-js logo" width="32" height="32">
+        <span>ankara-open-data-js</span>
+        <span class="version-pill">v0.1.0</span><!-- x-release-please-version -->
+      </a>
+      <nav class="nav-menu">
+        <a href="ENDPOINTS.html" class="nav-link ">Uç Noktalar</a>
+        <a href="EXAMPLES.html" class="nav-link ">Örnekler</a>
+        <a href="CLI.html" class="nav-link ">CLI</a>
+        <a href="MCP.html" class="nav-link ">MCP</a>
+      </nav>
+      <a href="https://github.com/AtaCanYmc/ankara-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+  <main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Ankara EGO, ASKİ ve ABB açık veri servisleri için TypeScript istemcisi, CLI ve MCP sunucusu.</h1>
+        <p>Canlı otobüs/durak varış süreleri, güzergah ve geçiş saatleri, ASKİ baraj doluluk oranları, su kesintileri, Sumatik noktaları, Ankara Hal fiyatları, ihaleler ve etkinlikleri önbellek ve yeniden deneme korumasıyla kullanın.</p>
+      </div>
+      <pre><code>import { AnkaraAPI, toGeoJSON } from "ankara-open-data-js";
+
+const api = new AnkaraAPI({ cache: true, retry: true });
+const yakin = await api.ego.getYakinDuraklar(39.9208, 32.8541);
+const barajlar = await api.aski.getBarajlar();
+const hal = await api.abb.getHalFiyatlari({ type: "vegetable" });
+const geojson = toGeoJSON(yakin);</code></pre>
+    </div>
+  </section></main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>ankara-open-data-js</strong> · Apache-2.0 Lisansı</div>
+      <div class="footer-links">
+        <a href="ENDPOINTS.html">Uç Noktalar</a>
+        <a href="CLI.html">CLI</a>
+        <a href="MCP.html">MCP</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
