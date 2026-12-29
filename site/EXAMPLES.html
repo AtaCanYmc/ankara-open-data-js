@@ -2,64 +2,11 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <title>Kod Örnekleri — ankara-open-data-js</title>
-  <meta name="description" content="Kod Örnekleri — ankara-open-data-js">
-  <link rel="canonical" href="https://atacanymc.github.io/ankara-open-data-js/EXAMPLES.html">
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-  <link rel="stylesheet" href="styles.css">
+  <title>Bu sayfa taşındı | ankara-open-data-js</title>
+  <meta http-equiv="refresh" content="0; url=docs/EXAMPLES/">
+  <link rel="canonical" href="https://atacanymc.com.tr/ankara-open-data-js/docs/EXAMPLES/">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand-link">
-        <img src="assets/logo.svg" alt="ankara-open-data-js logo" width="32" height="32">
-        <span>ankara-open-data-js</span>
-        <span class="version-pill">v0.1.0</span><!-- x-release-please-version -->
-      </a>
-      <nav class="nav-menu">
-        <a href="ENDPOINTS.html" class="nav-link ">Uç Noktalar</a>
-        <a href="EXAMPLES.html" class="nav-link active">Örnekler</a>
-        <a href="CLI.html" class="nav-link ">CLI</a>
-        <a href="MCP.html" class="nav-link ">MCP</a>
-      </nav>
-      <a href="https://github.com/AtaCanYmc/ankara-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-  </header>
-  <main><div class="container"><article class="doc-article"><h1>Kod Örnekleri</h1>
-<pre><code>import { AnkaraAPI, toGeoJSON } from &quot;ankara-open-data-js&quot;;
-
-const api = new AnkaraAPI({ cache: true, retry: true });
-
-// EGO: Yakın duraklar ve GeoJSON dönüşümü
-const duraklar = await api.ego.getYakinDuraklar(39.9208, 32.8541, 500);
-console.log(toGeoJSON(duraklar));
-
-// EGO: Canlı otobüs konumları, durak geçiş saatleri ve güzergah
-const otobusler = await api.ego.getHatOtobusleri(&quot;481&quot;);
-const gecisler = await api.ego.getDurakGecisSaatleri(&quot;481&quot;, &quot;10940&quot;);
-const detay = await api.ego.getHatGuzergahVeSaatler(&quot;481&quot;);
-
-// ASKİ: Baraj doluluk oranları, su kesintileri ve Sumatik/Kiosk noktaları
-const barajlar = await api.aski.getBarajlar();
-const kesintiler = await api.aski.getSuKesintileri();
-const kioskGeo = toGeoJSON(await api.aski.getKioskNoktalari(&quot;ÇANKAYA&quot;));
-
-// ABB: Günlük hal fiyatları, ihaleler ve etkinlikler
-const sebzeler = await api.abb.getHalFiyatlari({ type: &quot;vegetable&quot; });
-const ihaleler = await api.abb.getIhaleler();
-const etkinlikler = await api.abb.getEtkinlikler();</code></pre></article></div></main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>ankara-open-data-js</strong> · Apache-2.0 Lisansı</div>
-      <div class="footer-links">
-        <a href="ENDPOINTS.html">Uç Noktalar</a>
-        <a href="CLI.html">CLI</a>
-        <a href="MCP.html">MCP</a>
-        <a href="llms.txt">llms.txt</a>
-      </div>
-    </div>
-  </footer>
+  <p>Bu sayfa taşındı: <a href="docs/EXAMPLES/">yeni adres</a></p>
 </body>
 </html>

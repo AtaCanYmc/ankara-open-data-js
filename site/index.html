@@ -2,57 +2,220 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Ana Sayfa — ankara-open-data-js</title>
-  <meta name="description" content="Ankara Open Data JS SDK, CLI ve MCP">
-  <link rel="canonical" href="https://atacanymc.github.io/ankara-open-data-js/">
+  <title>ankara-open-data-js: EGO, ASKİ ve ABB verisi için TypeScript istemcisi, CLI ve MCP sunucusu</title>
+  <meta name="description" content="EGO otobüsleri, ASKİ barajları, su kesintileri, hal fiyatları ve ihaleler için tipli TypeScript istemcisi, terminal aracı ve MCP sunucusu. API anahtarı gerekmez.">
+  <link rel="canonical" href="https://atacanymc.com.tr/ankara-open-data-js/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="ankara-open-data-js">
+  <meta property="og:description" content="Ankara'nın belediye verisi için tipli TypeScript istemcisi, CLI ve MCP sunucusu.">
+  <meta property="og:url" content="https://atacanymc.com.tr/ankara-open-data-js/">
+  <meta property="og:image" content="https://atacanymc.com.tr/ankara-open-data-js/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ankara'nın on barajının doluluk çizimi">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") document.documentElement.style.colorScheme = saved;
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sofia+Sans:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand-link">
-        <img src="assets/logo.svg" alt="ankara-open-data-js logo" width="32" height="32">
-        <span>ankara-open-data-js</span>
-        <span class="version-pill">v0.1.0</span><!-- x-release-please-version -->
-      </a>
-      <nav class="nav-menu">
-        <a href="ENDPOINTS.html" class="nav-link ">Uç Noktalar</a>
-        <a href="EXAMPLES.html" class="nav-link ">Örnekler</a>
-        <a href="CLI.html" class="nav-link ">CLI</a>
-        <a href="MCP.html" class="nav-link ">MCP</a>
-      </nav>
-      <a href="https://github.com/AtaCanYmc/ankara-open-data-js" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+
+  <header class="wrap top">
+    <a class="brand" href="./">
+      <img src="assets/logo.svg" alt="" width="36" height="36">
+      <span>ankara-open-data-js</span>
+    </a>
+    <nav aria-label="Ana gezinti">
+      <a href="docs/">Dokümantasyon</a>
+      <a href="docs/ENDPOINTS/">Uç noktalar</a>
+      <a href="docs/EXAMPLES/">Örnekler</a>
+      <a href="https://github.com/AtaCanYmc/ankara-open-data-js">GitHub</a>
+    </nav>
+    <button type="button" id="theme" hidden>Koyu tema</button>
   </header>
-  <main>
-  <section class="hero">
-    <div class="container hero-grid">
+
+  <main id="icerik">
+    <section class="wrap hero">
+      <h1>Ankara'nın barajı, otobüsü, hali. Hepsi tek pakette.</h1>
       <div>
-        <h1>Ankara EGO, ASKİ ve ABB açık veri servisleri için TypeScript istemcisi, CLI ve MCP sunucusu.</h1>
-        <p>Canlı otobüs/durak varış süreleri, güzergah ve geçiş saatleri, ASKİ baraj doluluk oranları, su kesintileri, Sumatik noktaları, Ankara Hal fiyatları, ihaleler ve etkinlikleri önbellek ve yeniden deneme korumasıyla kullanın.</p>
+        <p>EGO, ASKİ ve Büyükşehir Belediyesi'nin herkese açık verisini kodunuzdan, terminalden veya yapay zeka asistanınızdan sorgulayın. API anahtarı gerekmez.</p>
+        <p class="actions"><a class="primary" href="docs/">Kurulum ve ilk istek</a> <a href="#metotlar">19 metodu görün</a></p>
       </div>
-      <pre><code>import { AnkaraAPI, toGeoJSON } from "ankara-open-data-js";
+    </section>
+
+    <section class="gauge" aria-labelledby="barajlar">
+      <div class="wrap">
+        <div class="gauge-head">
+          <h2 id="barajlar">On barajda ne kadar su var?</h2>
+          <p><code>api.aski.getBarajlar()</code> yanıtı, 28 Aralık 2026 raporu.</p>
+        </div>
+        <ol class="dams">
+          <li style="--f: 100"><span class="name">Kesikköprü</span><span class="well"></span><strong>%100</strong><span class="cap">95,0 hm³</span></li>
+          <li style="--f: 62.12"><span class="name">Çubuk 2</span><span class="well"></span><strong>%62,1</strong><span class="cap">23,0 hm³</span></li>
+          <li style="--f: 61.48"><span class="name">Kurtboğazı</span><span class="well"></span><strong>%61,5</strong><span class="cap">91,8 hm³</span></li>
+          <li style="--f: 56.22"><span class="name">Eğrekkaya</span><span class="well"></span><strong>%56,2</strong><span class="cap">93,5 hm³</span></li>
+          <li style="--f: 47.14"><span class="name">Kavşakkaya</span><span class="well"></span><strong>%47,1</strong><span class="cap">85,2 hm³</span></li>
+          <li style="--f: 35.33"><span class="name">Çamlıdere</span><span class="well"></span><strong>%35,3</strong><span class="cap">1.108,3 hm³</span></li>
+          <li style="--f: 33.76"><span class="name">Kargalı</span><span class="well"></span><strong>%33,8</strong><span class="cap">0,5 hm³</span></li>
+          <li style="--f: 29.88"><span class="name">Akyar</span><span class="well"></span><strong>%29,9</strong><span class="cap">52,4 hm³</span></li>
+          <li style="--f: 25.97"><span class="name">Peçenek</span><span class="well"></span><strong>%26,0</strong><span class="cap">59,5 hm³</span></li>
+          <li style="--f: 11.66"><span class="name">Türkşerefli</span><span class="well"></span><strong>%11,7</strong><span class="cap">5,7 hm³</span></li>
+        </ol>
+        <p class="legend"><span class="mark"></span> ASKİ'nin açıkladığı toplam doluluk: %39,24. Yüzdeler doluluğu, hm³ değerleri barajın toplam hacmini gösterir.</p>
+      </div>
+    </section>
+
+    <section class="wrap methods" aria-labelledby="metotlar">
+      <h2 id="metotlar">Üç kurum, 19 metot</h2>
+
+      <section data-service="ego">
+        <header>
+          <h3>EGO</h3>
+          <code>api.ego</code>
+          <p>Otobüs, durak ve hatlar</p>
+        </header>
+        <dl>
+          <div><dt>getDurakOtobusleri</dt><dd>Durağa yaklaşan otobüsler ve varış süreleri</dd></div>
+          <div><dt>getHatDurakOtobusleri</dt><dd>Tek hat için varış bilgisi</dd></div>
+          <div><dt>getHatOtobusleri</dt><dd>Hattaki otobüslerin konumu ve hızı</dd></div>
+          <div><dt>getHareketSaatleri</dt><dd>Hattın hareket bilgisi</dd></div>
+          <div><dt>getDurakGecisSaatleri</dt><dd>Duraktan planlanan geçişler</dd></div>
+          <div><dt>getHatGuzergahVeSaatler</dt><dd>Sıralı duraklar ve gün bazında saatler</dd></div>
+          <div><dt>araHat</dt><dd>Kod veya ada göre hat</dd></div>
+          <div><dt>araDurak</dt><dd>Ad veya semte göre durak</dd></div>
+          <div><dt>getYakinDuraklar</dt><dd>Konuma yakın durak ve metro istasyonları</dd></div>
+          <div><dt>getDuyurular</dt><dd>Ulaşım duyuruları</dd></div>
+        </dl>
+      </section>
+
+      <section data-service="aski">
+        <header>
+          <h3>ASKİ</h3>
+          <code>api.aski</code>
+          <p>Su ve altyapı</p>
+        </header>
+        <dl>
+          <div><dt>getBarajDolulukOzeti</dt><dd>Aktif ve toplam doluluk yüzdesi</dd></div>
+          <div><dt>getBarajlar</dt><dd>On barajın hacmi, doluluğu ve aylık gelen su</dd></div>
+          <div><dt>getSuKesintileri</dt><dd>Kesinti ve arıza bildirimleri</dd></div>
+          <div><dt>getKioskNoktalari</dt><dd>Sumatik ve kiosk koordinatları</dd></div>
+        </dl>
+      </section>
+
+      <section data-service="abb">
+        <header>
+          <h3>Büyükşehir</h3>
+          <code>api.abb</code>
+          <p>Hal, ihale ve şehir gündemi</p>
+        </header>
+        <dl>
+          <div><dt>getHalFiyatlari</dt><dd>Sebze, meyve, ithal ürün ve balık fiyatları</dd></div>
+          <div><dt>getIhaleler</dt><dd>İhale ilanları ve kayıt numaraları</dd></div>
+          <div><dt>getEtkinlikler</dt><dd>Kültür, sanat ve şehir etkinlikleri</dd></div>
+          <div><dt>getDuyurular</dt><dd>Belediye duyuruları</dd></div>
+          <div><dt>getHaberler</dt><dd>Belediye haberleri</dd></div>
+        </dl>
+      </section>
+    </section>
+
+    <section class="use" aria-labelledby="kullanim">
+      <div class="wrap">
+        <h2 id="kullanim">Kod, terminal veya asistan</h2>
+
+        <article class="lead">
+          <pre tabindex="0"><code>import { AnkaraAPI, toGeoJSON } from "ankara-open-data-js";
 
 const api = new AnkaraAPI({ cache: true, retry: true });
-const yakin = await api.ego.getYakinDuraklar(39.9208, 32.8541);
-const barajlar = await api.aski.getBarajlar();
-const hal = await api.abb.getHalFiyatlari({ type: "vegetable" });
-const geojson = toGeoJSON(yakin);</code></pre>
-    </div>
-  </section></main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>ankara-open-data-js</strong> · Apache-2.0 Lisansı</div>
-      <div class="footer-links">
-        <a href="ENDPOINTS.html">Uç Noktalar</a>
-        <a href="CLI.html">CLI</a>
-        <a href="MCP.html">MCP</a>
-        <a href="llms.txt">llms.txt</a>
+
+const satirlar = await api.ego.getDurakOtobusleri("10940");
+const yoldakiler = satirlar.filter((s) =&gt; s.arac_no &amp;&amp; s.arac_no !== "-");
+
+const duraklar = await api.ego.getYakinDuraklar(39.9208, 32.8541);
+const harita = toGeoJSON(duraklar);</code></pre>
+          <div>
+            <h3>Kodunuzda</h3>
+            <p>Yanıtlar tiplidir. Koordinatlı sonuçlar <code>toGeoJSON</code> ile doğrudan haritaya gider.</p>
+            <a href="docs/EXAMPLES/">Kod örnekleri</a>
+          </div>
+        </article>
+
+        <div class="pair">
+          <article>
+            <h3>Terminalde</h3>
+            <p>Tablo, JSON, CSV ve NDJSON çıktısı. <a href="docs/CLI/">CLI kılavuzu</a></p>
+            <pre class="term" tabindex="0"><code><b>ankara-cli hal vegetable --limit 4</b>
+┌──────────────────────┬───────┬─────┬─────┬────────────┐
+│ urun                 │ birim │ min │ max │ tarih      │
+├──────────────────────┼───────┼─────┼─────┼────────────┤
+│ Alabaş               │ kg    │ 25  │ 50  │ 29.12.2026 │
+│ Bakla                │ kg    │ 90  │ 130 │ 29.12.2026 │
+│ Balkabağı            │ kg    │ 10  │ 30  │ 29.12.2026 │
+│ Balkabağı (Soyulmuş) │ kg    │ 45  │ 70  │ 29.12.2026 │
+└──────────────────────┴───────┴─────┴─────┴────────────┘</code></pre>
+          </article>
+          <article>
+            <h3>Asistanınızda</h3>
+            <p>Claude, Cursor ve diğer MCP istemcileri için altı araç. <a href="docs/MCP/">MCP kurulumu</a></p>
+            <pre tabindex="0"><code>{
+  "mcpServers": {
+    "ankara-open-data": {
+      "command": "node",
+      "args": ["/mutlak/yol/dist/mcp/index.js"]
+    }
+  }
+}</code></pre>
+          </article>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="wrap start" aria-labelledby="kurulum">
+      <div>
+        <h2 id="kurulum">Kaynaktan kurun</h2>
+        <p>Paket henüz npm'de yayımlanmadı. Node.js 22.12 veya üzeri gerekir.</p>
+        <p class="fine">Sürüm 0.1.0<!-- x-release-please-version -->, Apache-2.0</p>
+      </div>
+      <div class="install">
+        <pre tabindex="0"><code id="install">git clone https://github.com/AtaCanYmc/ankara-open-data-js.git
+cd ankara-open-data-js
+npm install
+npm run build</code></pre>
+        <button type="button" data-copy="install" hidden>Kopyala</button>
+      </div>
+    </section>
+
+    <section class="wrap limits" aria-labelledby="sinirlar">
+      <h2 id="sinirlar">Kullanmadan önce bilin</h2>
+      <dl>
+        <div><dt>Veri web sayfalarından okunur</dt><dd>Ankara'nın herkese açık bir CKAN portalı yok. ASKİ ve ABB metotlarının çoğu HTML ayrıştırır, sayfa yapısı değişirse boş sonuç dönebilir.</dd></div>
+        <div><dt>Sunucu tarafında çalışır</dt><dd>Kaynaklar CORS başlığı döndürmez. Tarayıcıdan doğrudan çağrılamaz.</dd></div>
+        <div><dt>Servis yavaşlarsa</dt><dd><code>timeoutMs</code> süreyi sınırlar, <code>retry</code> geçici hataları <code>Retry-After</code> süresine uyarak yeniden dener. <a href="docs/CONFIGURATION/">Tüm ayarlar</a></dd></div>
+        <div><dt>Hangi kaynak ayakta?</dt><dd><code>checkApiHealth</code> üç kurumu beş probla yoklar, gecikmeyi ve eksik alanları raporlar.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Ankara Büyükşehir Belediyesi, EGO ve ASKİ ile resmi bağlantısı bulunmayan bağımsız bir projedir.</p>
+    <nav aria-label="Alt gezinti">
+      <a href="docs/TROUBLESHOOTING/">Sorun giderme</a>
+      <a href="https://github.com/AtaCanYmc/ankara-open-data-js/blob/main/CHANGELOG.md">Değişiklikler</a>
+      <a href="https://github.com/AtaCanYmc/ankara-open-data-js/issues">Sorun bildir</a>
+      <a href="llms.txt">llms.txt</a>
+    </nav>
   </footer>
+  <script src="app.js"></script>
 </body>
 </html>

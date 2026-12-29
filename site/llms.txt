@@ -1,5 +1,18 @@
-# ankara-open-data-js (v0.1.0)
-- EGO API: https://egocptsrvand.ego.gov.tr/ & https://www.ego.gov.tr/
-- ASKI: https://www.aski.gov.tr/
-- ABB: https://www.ankara.bel.tr/
-- Repo: https://github.com/AtaCanYmc/ankara-open-data-js
+# ankara-open-data-js
+
+> TypeScript/JavaScript client, CLI, and MCP server for Ankara public municipal services: EGO transit, ASKI water, and Ankara Metropolitan Municipality (ABB). 3 service namespaces, 19 methods, no API key. ESM only, Node.js 22.12 or later. Not published to npm yet; build from source. Docs are in Turkish; an English README is available.
+
+## Documentation
+- [Getting started](https://atacanymc.com.tr/ankara-open-data-js/docs/): source install and first request
+- [Endpoint reference](https://atacanymc.com.tr/ankara-open-data-js/docs/ENDPOINTS/): all 19 methods with their upstream URLs
+- [Code examples](https://atacanymc.com.tr/ankara-open-data-js/docs/EXAMPLES/): arrivals, GeoJSON, cancellation, health checks, mock tests
+- [Configuration](https://atacanymc.com.tr/ankara-open-data-js/docs/CONFIGURATION/): cache, retry, timeouts, validation, and error classes
+- [CLI](https://atacanymc.com.tr/ankara-open-data-js/docs/CLI/): ankara-cli commands, output formats, and exit codes
+- [MCP server](https://atacanymc.com.tr/ankara-open-data-js/docs/MCP/): client setup, tools, error codes, and limits
+- [Troubleshooting](https://atacanymc.com.tr/ankara-open-data-js/docs/TROUBLESHOOTING/): known problems and fixes
+- [English README](https://github.com/AtaCanYmc/ankara-open-data-js/blob/main/README.en.md)
+
+## Upstream sources
+- EGO: https://egocptsrvand.ego.gov.tr/ (JSON) and https://www.ego.gov.tr/ (HTML)
+- ASKI: https://www.aski.gov.tr/ (HTML and one JSON endpoint)
+- ABB: https://www.ankara.bel.tr/ (HTML)

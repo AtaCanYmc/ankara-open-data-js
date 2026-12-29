@@ -1,7 +1,7 @@
 {
   "name": "ankara-open-data-js",
   "version": "0.1.0",
-  "description": "Ankara Open Data API wrapper - Ankara EGO canlı ulaşım servisleri için TypeScript/JavaScript kütüphanesi, CLI ve MCP sunucusu",
+  "description": "Ankara Open Data API wrapper - Ankara EGO, ASKİ ve ABB servisleri için TypeScript/JavaScript kütüphanesi, CLI ve MCP sunucusu",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -47,7 +47,7 @@
     "type": "git",
     "url": "git+https://github.com/AtaCanYmc/ankara-open-data-js.git"
   },
-  "homepage": "https://github.com/AtaCanYmc/ankara-open-data-js#readme",
+  "homepage": "https://atacanymc.com.tr/ankara-open-data-js/",
   "bugs": {
     "url": "https://github.com/AtaCanYmc/ankara-open-data-js/issues"
   },
@@ -79,6 +79,8 @@
     "test:live": "LIVE_API_TESTS=1 vitest run tests/integration/",
     "test:all": "LIVE_API_TESTS=1 vitest run",
     "site:build": "node scripts/build-site.js",
+    "docs:build": "mkdocs build --strict -d site/docs",
+    "docs:serve": "mkdocs serve",
     "site:serve": "python3 -m http.server 8080 --directory site",
     "prepublishOnly": "npm run build"
   },

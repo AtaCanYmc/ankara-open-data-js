@@ -6,6 +6,8 @@ Bu proje [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) ve [Semantic V
 
 ### Eklenenler
 
-- `AnkaraAPI` ve `AnkaraClient` (`egocptsrvand.ego.gov.tr`).
-- `api.ego`: `getDurakOtobusleri`, `getHatDurakOtobusleri`, `getHareketSaatleri`, `araHat`, `araDurak`, `getYakinDuraklar`, `getDuyurular`.
+- `AnkaraAPI` ve `AnkaraClient` (EGO, ASKİ ve ABB).
+- `api.ego`: `getDurakOtobusleri`, `getHatDurakOtobusleri`, `getHatOtobusleri`, `getHareketSaatleri`, `getDurakGecisSaatleri`, `getHatGuzergahVeSaatler`, `araHat`, `araDurak`, `getYakinDuraklar`, `getDuyurular`.
+- `api.aski`: `getBarajDolulukOzeti`, `getBarajlar`, `getSuKesintileri`, `getKioskNoktalari`.
+- `api.abb`: `getHalFiyatlari`, `getDuyurular`, `getHaberler`, `getIhaleler`, `getEtkinlikler`.
 - `MemoryCache`, `RetryMiddleware`, `checkApiHealth`, `createMockClient`, `toGeoJSON`, `ankara-cli` ve `ankara-mcp`.

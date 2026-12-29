@@ -1,0 +1,31 @@
+/* Renkler logodan gelir. Tanıtım sayfasıyla aynı değerler (site/styles.css). */
+:root {
+  --md-primary-fg-color: #2b0b12;
+  --md-primary-fg-color--light: #4a1621;
+  --md-primary-fg-color--dark: #140609;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ecd5da;
+}
+
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #b01036;
+  --md-accent-fg-color: #0f6a80;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 345;
+  --md-default-bg-color: #17080c;
+  --md-code-bg-color: #2b0b12;
+  --md-typeset-a-color: #fda4af;
+  --md-accent-fg-color: #67c1d6;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+}
