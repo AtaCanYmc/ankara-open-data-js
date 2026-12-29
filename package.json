@@ -1,6 +1,6 @@
 {
   "name": "ankara-open-data-js",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ankara Open Data API wrapper - Ankara EGO, ASKİ ve ABB servisleri için TypeScript/JavaScript kütüphanesi, CLI ve MCP sunucusu",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
