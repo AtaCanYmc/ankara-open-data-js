@@ -4,19 +4,10 @@
 
 ## Kurulum
 
-Node.js 22.12 veya üzeri gerekir. Paket henüz npm'de yayımlanmadı, bu yüzden kaynaktan derlenir:
+Node.js 22.12 veya üzeri gerekir.
 
 ```bash
-git clone https://github.com/AtaCanYmc/ankara-open-data-js.git
-cd ankara-open-data-js
-npm install
-npm run build
-```
-
-Kendi projenize yerel paket olarak ekleyin:
-
-```bash
-npm install /mutlak/yol/ankara-open-data-js
+npm install ankara-open-data-js
 ```
 
 Paket yalnızca ESM olarak dağıtılır, tip tanımları dahildir.
