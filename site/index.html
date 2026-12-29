@@ -171,8 +171,9 @@ const harita = toGeoJSON(duraklar);</code></pre>
             <pre tabindex="0"><code>{
   "mcpServers": {
     "ankara-open-data": {
-      "command": "node",
-      "args": ["/mutlak/yol/dist/mcp/index.js"]
+      "command": "npx",
+      "args": ["-y", "-p", "ankara-open-data-js",
+        "ankara-mcp"]
     }
   }
 }</code></pre>
@@ -183,15 +184,12 @@ const harita = toGeoJSON(duraklar);</code></pre>
 
     <section class="wrap start" aria-labelledby="kurulum">
       <div>
-        <h2 id="kurulum">Kaynaktan kurun</h2>
-        <p>Paket henüz npm'de yayımlanmadı. Node.js 22.12 veya üzeri gerekir.</p>
+        <h2 id="kurulum">npm ile kurun</h2>
+        <p>Node.js 22.12 veya üzeri gerekir.</p>
         <p class="fine">Sürüm 0.1.0<!-- x-release-please-version -->, Apache-2.0</p>
       </div>
       <div class="install">
-        <pre tabindex="0"><code id="install">git clone https://github.com/AtaCanYmc/ankara-open-data-js.git
-cd ankara-open-data-js
-npm install
-npm run build</code></pre>
+        <pre tabindex="0"><code id="install">npm install ankara-open-data-js</code></pre>
         <button type="button" data-copy="install" hidden>Kopyala</button>
       </div>
     </section>

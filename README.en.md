@@ -7,6 +7,7 @@
 # ankara-open-data-js
 
 [![CI](https://github.com/AtaCanYmc/ankara-open-data-js/actions/workflows/ci.yml/badge.svg)](https://github.com/AtaCanYmc/ankara-open-data-js/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/ankara-open-data-js.svg)](https://www.npmjs.com/package/ankara-open-data-js)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](https://nodejs.org)
 
@@ -16,16 +17,11 @@ TypeScript client, terminal tool, and MCP server for Ankara's public municipal s
 
 ## Installation
 
-The package is not on npm yet. Build it from source:
-
 ```bash
-git clone https://github.com/AtaCanYmc/ankara-open-data-js.git
-cd ankara-open-data-js
-npm install
-npm run build
+npm install ankara-open-data-js
 ```
 
-Then run `npm install /absolute/path/ankara-open-data-js` in your own project. Node.js 22.12 or later is required. The package is ESM only and includes type definitions.
+Node.js 22.12 or later is required. The package is ESM only and includes type definitions.
 
 ## Usage
 
@@ -54,7 +50,7 @@ Method and field names are Turkish because they follow the upstream services.
 ### CLI
 
 ```bash
-node dist/cli/index.js hal vegetable --limit 4
+npx -p ankara-open-data-js ankara-cli hal vegetable --limit 4
 ```
 
 ```text
@@ -68,7 +64,7 @@ node dist/cli/index.js hal vegetable --limit 4
 └──────────────────────┴───────┴─────┴─────┴────────────┘
 ```
 
-Row separators are trimmed. After `npm link`, the same command is `ankara-cli hal vegetable --limit 4`. Output formats: `table`, `json`, `csv`, `ndjson`. See the [CLI guide](docs/CLI.md) for every command.
+Row separators are trimmed. After `npm install -g ankara-open-data-js`, the same command is `ankara-cli hal vegetable --limit 4`. Output formats: `table`, `json`, `csv`, `ndjson`. See the [CLI guide](docs/CLI.md) for every command.
 
 ### MCP server
 
@@ -78,8 +74,8 @@ Add this to the configuration of Claude Desktop, Cursor, or another MCP client:
 {
   "mcpServers": {
     "ankara-open-data": {
-      "command": "node",
-      "args": ["/absolute/path/ankara-open-data-js/dist/mcp/index.js"]
+      "command": "npx",
+      "args": ["-y", "-p", "ankara-open-data-js", "ankara-mcp"]
     }
   }
 }

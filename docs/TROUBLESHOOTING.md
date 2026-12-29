@@ -1,12 +1,8 @@
 # Sorun Giderme
 
-## `npm install ankara-open-data-js` 404 döndürüyor
-
-Paket henüz npm'de yayımlanmadı. [Kaynaktan kurulum](index.md#kurulum) adımlarını izleyin.
-
 ## `Cannot find module .../dist/index.js`
 
-`dist/` depoda tutulmaz. Depo dizininde `npm run build` çalıştırın.
+Bu hata depodan çalışırken görülür. `dist/` depoda tutulmaz. Depo dizininde `npm run build` çalıştırın.
 
 ## Tarayıcıda CORS hatası
 

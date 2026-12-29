@@ -7,6 +7,7 @@
 # ankara-open-data-js
 
 [![CI](https://github.com/AtaCanYmc/ankara-open-data-js/actions/workflows/ci.yml/badge.svg)](https://github.com/AtaCanYmc/ankara-open-data-js/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/ankara-open-data-js.svg)](https://www.npmjs.com/package/ankara-open-data-js)
 [![Lisans](https://img.shields.io/badge/lisans-Apache--2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](https://nodejs.org)
 
@@ -16,16 +17,11 @@ Ankara'nın kamuya açık belediye servisleri için TypeScript istemcisi, termin
 
 ## Kurulum
 
-Paket henüz npm'de yayımlanmadı. Kaynaktan derleyin:
-
 ```bash
-git clone https://github.com/AtaCanYmc/ankara-open-data-js.git
-cd ankara-open-data-js
-npm install
-npm run build
+npm install ankara-open-data-js
 ```
 
-Ardından kendi projenizde `npm install /mutlak/yol/ankara-open-data-js` çalıştırın. Node.js 22.12 veya üzeri gerekir. Paket yalnızca ESM olarak dağıtılır, tip tanımları dahildir.
+Node.js 22.12 veya üzeri gerekir. Paket yalnızca ESM olarak dağıtılır, tip tanımları dahildir.
 
 ## Kullanım
 
@@ -52,7 +48,7 @@ const sebzeler = await api.abb.getHalFiyatlari({ type: "vegetable" });
 ### CLI
 
 ```bash
-node dist/cli/index.js hal vegetable --limit 4
+npx -p ankara-open-data-js ankara-cli hal vegetable --limit 4
 ```
 
 ```text
@@ -66,7 +62,7 @@ node dist/cli/index.js hal vegetable --limit 4
 └──────────────────────┴───────┴─────┴─────┴────────────┘
 ```
 
-Satır araları kısaltıldı. `npm link` sonrasında aynı komut `ankara-cli hal vegetable --limit 4` olur. Çıktı biçimleri: `table`, `json`, `csv`, `ndjson`. Tüm komutlar [CLI kılavuzundadır](docs/CLI.md).
+Satır araları kısaltıldı. `npm install -g ankara-open-data-js` sonrasında aynı komut `ankara-cli hal vegetable --limit 4` olur. Çıktı biçimleri: `table`, `json`, `csv`, `ndjson`. Tüm komutlar [CLI kılavuzundadır](docs/CLI.md).
 
 ### MCP sunucusu
 
@@ -76,8 +72,8 @@ Claude Desktop, Cursor ve diğer MCP istemcilerinin yapılandırmasına ekleyin:
 {
   "mcpServers": {
     "ankara-open-data": {
-      "command": "node",
-      "args": ["/mutlak/yol/ankara-open-data-js/dist/mcp/index.js"]
+      "command": "npx",
+      "args": ["-y", "-p", "ankara-open-data-js", "ankara-mcp"]
     }
   }
 }
