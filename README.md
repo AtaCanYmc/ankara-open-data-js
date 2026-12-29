@@ -1,76 +1,137 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="ankara-open-data-js logo" width="160" height="160" />
+  <a href="https://atacanymc.com.tr/ankara-open-data-js/">
+    <img src="site/assets/og.png" alt="ankara-open-data-js: Ankara'nın on barajının doluluk çizimi" width="860" />
+  </a>
 </p>
 
 # ankara-open-data-js
 
-Ankara Büyükşehir Belediyesi (ABB), EGO ve ASKİ canlı kamu veri servisleri (`egocptsrvand.ego.gov.tr`, `ego.gov.tr`, `aski.gov.tr`, `ankara.bel.tr`) için TypeScript ve JavaScript istemci kütüphanesi, terminal CLI aracı ve Model Context Protocol (MCP) sunucusu.
-
 [![CI](https://github.com/AtaCanYmc/ankara-open-data-js/actions/workflows/ci.yml/badge.svg)](https://github.com/AtaCanYmc/ankara-open-data-js/actions/workflows/ci.yml)
-[![Pages Deployment](https://github.com/AtaCanYmc/ankara-open-data-js/actions/workflows/pages.yml/badge.svg)](https://github.com/AtaCanYmc/ankara-open-data-js/actions/workflows/pages.yml)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Node Version](https://img.shields.io/badge/Node-%3E%3D22.12.0-339933.svg)](https://nodejs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6.svg)](https://www.typescriptlang.org/)
+[![Lisans](https://img.shields.io/badge/lisans-Apache--2.0-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22.12-339933.svg)](https://nodejs.org)
 
-[Türkçe](README.md) | [English](README.en.md) | [Canlı Tanıtım ve Dokümantasyon](https://atacanymc.github.io/ankara-open-data-js/)
+Ankara'nın kamuya açık belediye servisleri için TypeScript istemcisi, terminal aracı ve MCP sunucusu. EGO otobüsleri, ASKİ barajları, su kesintileri, hal fiyatları ve ihaleler tek paketten sorgulanır. API anahtarı gerekmez.
 
-> **Veri Kaynağı Notu:** Ankara Büyükşehir Belediyesi'nin kamuya açık bir CKAN v3 portalı bulunmamaktadır (`seffaf.ankara.bel.tr` harita arka ucu kimlik doğrulama gerektirir). Bu kütüphane, EGO, ASKİ ve ABB'nin kamuya açık canlı JSON ve web veri kaynaklarını (toplam 19 metot) tip güvenli ve kararlı bir katmanla sunar.
+[Web sitesi](https://atacanymc.com.tr/ankara-open-data-js/) | [Dokümantasyon](https://atacanymc.com.tr/ankara-open-data-js/docs/) | [English](README.en.md)
 
----
+## Kurulum
 
-## Bir Bakışta
+Paket henüz npm'de yayımlanmadı. Kaynaktan derleyin:
 
-| Bileşen | Giriş Noktası | Kapsam |
-| :--- | :--- | :--- |
-| Kütüphane | `import { AnkaraAPI } from "ankara-open-data-js"` | `api.ego` (10 ulaşım metodu: durak ETA, canlı hat otobüs GPS, durak geçiş saatleri, güzergah & hareket saatleri, hat/durak arama, yakın duraklar, duyurular), `api.aski` (4 su/altyapı metodu: baraj doluluk özeti, 10 baraj detayı, su kesintileri, 100+ Sumatik/Kiosk konumu), `api.abb` (5 belediye metodu: hal fiyatları, duyurular, haberler, ihaleler, etkinlikler), önbellek, retry, zaman aşımı, şema doğrulama, sağlık kontrolü ve GeoJSON. |
-| CLI | `ankara-cli` | `durak`, `hat-ara`, `durak-ara`, `gecis-saatleri`, `duyurular`, `barajlar`, `kesintiler`, `kiosklar`, `hal`, `ihaleler`, `etkinlikler` ve `health` komutları; tablo, JSON, CSV ve NDJSON çıktısı. |
-| MCP Sunucusu | `ankara-mcp` | `find_nearby_stops`, `get_stop_arrivals`, `get_dam_levels`, `get_market_prices`, `list_endpoints` ve `call_endpoint` araçları. |
+```bash
+git clone https://github.com/AtaCanYmc/ankara-open-data-js.git
+cd ankara-open-data-js
+npm install
+npm run build
+```
 
-## Hızlı Başlangıç
+Ardından kendi projenizde `npm install /mutlak/yol/ankara-open-data-js` çalıştırın. Node.js 22.12 veya üzeri gerekir. Paket yalnızca ESM olarak dağıtılır, tip tanımları dahildir.
+
+## Kullanım
+
+### Kütüphane
 
 ```typescript
-import { AnkaraAPI, checkApiHealth, toGeoJSON } from "ankara-open-data-js";
+import { AnkaraAPI, toGeoJSON } from "ankara-open-data-js";
 
 const api = new AnkaraAPI({ cache: true, retry: true, timeoutMs: 10_000 });
 
-// Kızılay çevresindeki yakın EGO durakları ve metro istasyonları
-const yakin = await api.ego.getYakinDuraklar(39.9208, 32.8541, 500);
-const geojson = toGeoJSON(yakin);
+// Kızılay'a 500 metre mesafedeki duraklar, harita için GeoJSON
+const duraklar = await api.ego.getYakinDuraklar(39.9208, 32.8541, 500);
+const harita = toGeoJSON(duraklar);
 
-// Belirli bir duraktan geçen canlı otobüs ve varış süreleri
-const otobusler = await api.ego.getDurakOtobusleri("10940");
+// 10940 numaralı durağa yaklaşan otobüsler
+const satirlar = await api.ego.getDurakOtobusleri("10940");
+const yoldakiler = satirlar.filter((s) => s.arac_no && s.arac_no !== "-");
 
-// EGO hat arama, geçiş saatleri ve güncel duyurular
-const hatlar = await api.ego.araHat("481");
-const gecisler = await api.ego.getDurakGecisSaatleri("481", "10940");
-const duyurular = await api.ego.getDuyurular();
-
-// ASKİ baraj doluluk oranları ve ABB hal fiyatları
+// Baraj doluluğu ve hal fiyatları
 const barajlar = await api.aski.getBarajlar();
-const hal = await api.abb.getHalFiyatlari({ type: "vegetable" });
+const sebzeler = await api.abb.getHalFiyatlari({ type: "vegetable" });
+```
 
-// Upstream sağlık kontrolü (EGO + ASKİ + ABB)
-const health = await checkApiHealth(api);
+### CLI
+
+```bash
+node dist/cli/index.js hal vegetable --limit 4
+```
+
+```text
+┌──────────────────────┬───────┬─────┬─────┬────────────┐
+│ urun                 │ birim │ min │ max │ tarih      │
+├──────────────────────┼───────┼─────┼─────┼────────────┤
+│ Alabaş               │ kg    │ 25  │ 50  │ 29.12.2026 │
+│ Bakla                │ kg    │ 90  │ 130 │ 29.12.2026 │
+│ Balkabağı            │ kg    │ 10  │ 30  │ 29.12.2026 │
+│ Balkabağı (Soyulmuş) │ kg    │ 45  │ 70  │ 29.12.2026 │
+└──────────────────────┴───────┴─────┴─────┴────────────┘
+```
+
+Satır araları kısaltıldı. `npm link` sonrasında aynı komut `ankara-cli hal vegetable --limit 4` olur. Çıktı biçimleri: `table`, `json`, `csv`, `ndjson`. Tüm komutlar [CLI kılavuzundadır](docs/CLI.md).
+
+### MCP sunucusu
+
+Claude Desktop, Cursor ve diğer MCP istemcilerinin yapılandırmasına ekleyin:
+
+```json
+{
+  "mcpServers": {
+    "ankara-open-data": {
+      "command": "node",
+      "args": ["/mutlak/yol/ankara-open-data-js/dist/mcp/index.js"]
+    }
+  }
+}
+```
+
+## Servisler
+
+| Ad alanı | Kapsam | Kaynak | Metot |
+| :--- | :--- | :--- | ---: |
+| `api.ego` | Varış süreleri, otobüs konumları, hatlar, duraklar, geçiş saatleri, duyurular | `egocptsrvand.ego.gov.tr`, `www.ego.gov.tr` | 10 |
+| `api.aski` | Baraj doluluğu, su kesintileri, Sumatik ve kiosk noktaları | `www.aski.gov.tr` | 4 |
+| `api.abb` | Hal fiyatları, duyurular, haberler, ihaleler, etkinlikler | `www.ankara.bel.tr` | 5 |
+
+Tüm imzalar ve upstream adresleri [uç nokta referansındadır](docs/ENDPOINTS.md).
+
+> [!NOTE]
+> Ankara Büyükşehir Belediyesi'nin herkese açık bir CKAN portalı yoktur. ASKİ ve ABB metotlarının çoğu HTML sayfalarını ayrıştırır ve sayfa yapısı değişirse etkilenir. Kaynaklar CORS başlığı döndürmediği için metotlar sunucu tarafında çağrılmalıdır.
+
+## Mimari
+
+Üç arayüz aynı istemciyi kullanır. Önbellek, yeniden deneme, süre sınırı ve doğrulama tüm kaynaklarda aynı biçimde çalışır.
+
+```mermaid
+flowchart LR
+    App["Uygulamanız"] --> API["AnkaraAPI"]
+    MCP["ankara-mcp"] --> API
+    CLI["ankara-cli"] --> Client["AnkaraClient"]
+    API --> Client
+    Client --> Core["Önbellek, yeniden deneme, süre sınırı, doğrulama"]
+    Core --> EGO["EGO: JSON ve HTML"]
+    Core --> ASKI["ASKİ: HTML ve JSON"]
+    Core --> ABB["ABB: HTML"]
 ```
 
 ## Dokümantasyon
 
-- [Uç Nokta Referansı](docs/ENDPOINTS.md)
-- [CLI Kılavuzu](docs/CLI.md)
-- [MCP Sunucusu Rehberi](docs/MCP.md)
-- [Kod Örnekleri](docs/EXAMPLES.md)
-- [Test Rehberi](tests/README.md)
-- [Katkı Rehberi](CONTRIBUTING.md) · [Güvenlik Politikası](SECURITY.md) · [Yol Haritası](ROADMAP.md) · [Değişiklik Günlüğü](CHANGELOG.md)
+| Belge | İçerik |
+| :--- | :--- |
+| [Başlangıç](docs/index.md) | Kurulum, ilk istek ve arayüz seçimi |
+| [Kod örnekleri](docs/EXAMPLES.md) | Varış süreleri, GeoJSON, iptal, sağlık kontrolü, mock test |
+| [Yapılandırma](docs/CONFIGURATION.md) | İstemci seçenekleri, önbellek, yeniden deneme, hata sınıfları |
+| [CLI](docs/CLI.md) ve [MCP](docs/MCP.md) | Komutlar, araçlar, sınırlar |
+| [Sorun giderme](docs/TROUBLESHOOTING.md) | Bilinen sorunlar ve çözümleri |
+| [Yol haritası](ROADMAP.md) ve [değişiklik günlüğü](CHANGELOG.md) | Planlanan ve tamamlanan işler |
 
-## Geliştirme ve Test
+## Geliştirme
 
 ```bash
-make check             # build + typecheck + lint + test
-npm run test:coverage  # Kapsam raporu ile çevrimdışı testler
-npm run test:live      # Canlı Ankara EGO API entegrasyon testleri (LIVE_API_TESTS=1)
-npm run site:build     # site/ dizinini yeniden üretir
+make check         # derleme, tip denetimi, lint ve çevrimdışı testler
+npm run test:live  # canlı EGO, ASKİ ve ABB servislerine karşı testler
 ```
+
+Katkı kuralları [CONTRIBUTING.md](CONTRIBUTING.md), güvenlik bildirimi [SECURITY.md](SECURITY.md), test yapısı [tests/README.md](tests/README.md) dosyasındadır.
 
 ## Lisans
 
-[Apache-2.0](LICENSE). Ankara Büyükşehir Belediyesi ve EGO Genel Müdürlüğü ile resmi bağlantısı bulunmayan bağımsız açık kaynak projesidir.
+[Apache-2.0](LICENSE). Ankara Büyükşehir Belediyesi, EGO ve ASKİ ile resmi bağlantısı bulunmayan bağımsız bir projedir.

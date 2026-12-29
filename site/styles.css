@@ -1,36 +1,120 @@
+/* Bordo ve altın logodan gelir, mavi yalnızca su seviyesini gösterir.
+   Sofia Sans, Sofya Belediyesi için çizilmiş bir kurumsal yazı tipidir. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#f8fafc, #140609);
-  --surface: light-dark(#ffffff, #220b10);
-  --elevated: light-dark(#f1f5f9, #331018);
-  --border: light-dark(#e2e8f0, #521a26);
-  --text: light-dark(#0f172a, #f8fafc);
-  --muted: light-dark(#475569, #cbd5e1);
-  --brand: light-dark(#e11d48, #fb7185);
+  --page: light-dark(#fdfbfb, #17080c);
+  --band: light-dark(#f4eaec, #220d13);
+  --ink: light-dark(#2b0b12, #f8eef0);
+  --soft: light-dark(#6b4b52, #cbb0b6);
+  --line: light-dark(#dfcbcf, #4a2630);
+  --link: light-dark(#b01036, #fda4af);
+  --water: light-dark(#1f7f97, #3f9fb8);
+  --well: light-dark(#ffffff, #17080c);
+  --mark: light-dark(#2b0b12, #fbbf24);
+  --code: #2b0b12;
+  --code-ink: #f5e6e9;
+  --sans: "Sofia Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 }
+
 * { box-sizing: border-box; }
-html, body { margin: 0; max-width: 100%; overflow-x: clip; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-a { color: var(--brand); text-decoration: none; }
-a:hover { text-decoration: underline; }
-code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-code { background: var(--elevated); padding: 0.12rem 0.35rem; border-radius: 5px; font-size: 0.88em; overflow-wrap: anywhere; }
-pre { background: #0d0406; color: #f8fafc; padding: 1rem 1.2rem; border-radius: 10px; overflow-x: auto; max-width: 100%; border: 1px solid var(--border); }
-pre code { background: transparent; padding: 0; overflow-wrap: normal; }
-.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
-.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
-.nav-wrapper { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 62px; flex-wrap: wrap; padding: 0.5rem 0; }
-.brand-link { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 800; color: var(--text); }
-.version-pill { font-size: 0.72rem; font-family: ui-monospace, monospace; background: var(--elevated); color: var(--brand); padding: 0.14rem 0.45rem; border-radius: 999px; border: 1px solid var(--border); }
-.nav-menu { display: flex; gap: 1rem; flex-wrap: wrap; }
-.nav-link { color: var(--muted); font-weight: 600; font-size: 0.92rem; }
-.nav-link.active, .nav-link:hover { color: var(--text); text-decoration: none; }
-.btn-github { border: 1px solid var(--border); background: var(--elevated); color: var(--text); border-radius: 8px; padding: 0.42rem 0.8rem; font-size: 0.85rem; font-weight: 600; }
-.hero { padding: 3rem 0 2.5rem; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 1.75rem; align-items: center; }
-.hero-grid > * { min-width: 0; }
-.hero h1 { font-size: clamp(1.75rem, 3.5vw, 2.6rem); line-height: 1.15; margin: 0 0 0.9rem; }
-.doc-article { padding: 2rem 0 3rem; max-width: 880px; }
-.site-footer { padding: 1.8rem 0; border-top: 1px solid var(--border); font-size: 0.88rem; }
-.footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-@media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.125rem/1.55 var(--sans); }
+h1, h2, h3, p, ol, dl, dd, pre { margin: 0; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.375rem; font-weight: 700; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+code, pre { font-family: var(--mono); font-size: 0.875em; }
+button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+button:hover { border-color: currentColor; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+pre { overflow-x: auto; padding: 1.25rem 1.5rem; border-radius: 6px; background: var(--code); color: var(--code-ink); font-size: 0.875rem; line-height: 1.6; }
+pre code { font-size: 1em; }
+.wrap { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: 0.75rem; background: var(--page); }
+.fine { color: var(--soft); font-size: 1rem; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; padding-block: 1rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; color: inherit; font-weight: 700; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.top nav a, .foot nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.top nav a { color: inherit; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+
+.hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem 4rem; align-items: end; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 4rem); }
+h1 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
+.hero > div { display: grid; gap: 1.5rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.actions a { display: inline-flex; align-items: center; min-height: 3rem; }
+.actions .primary { padding: 0 1.25rem; border-radius: 4px; background: var(--ink); color: var(--page); font-weight: 700; text-decoration: none; }
+.actions .primary:hover { text-decoration: underline; }
+
+/* Baraj göstergesi: kuyunun yüksekliği %100, dolgu doluluk, çizgi ASKİ toplamı. */
+.gauge { background: var(--band); padding-block: clamp(2rem, 5vw, 3.5rem); }
+.gauge-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
+.gauge-head p, .legend { color: var(--soft); font-size: 1rem; }
+.dams { --total: 39.24%; --gap: 0.75rem; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--gap); margin-top: 2rem; padding: 0; list-style: none; }
+.dams li { display: grid; grid-template-rows: 15rem auto auto auto; line-height: 1.3; }
+.well { grid-row: 1; position: relative; margin-bottom: 0.75rem; border: 2px solid var(--ink); border-top: 0; background: linear-gradient(var(--water), var(--water)) bottom / 100% calc(var(--f) * 1%) no-repeat var(--well); }
+.well::after { content: ""; position: absolute; inset: auto calc(var(--gap) / -2 - 2px) var(--total); border-top: 2px dashed var(--mark); }
+.dams strong { grid-row: 2; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.name { grid-row: 3; font-size: 1rem; font-weight: 600; }
+.cap { grid-row: 4; color: var(--soft); font-size: 0.9375rem; }
+.legend { margin-top: 1.5rem; }
+.mark { display: inline-block; width: 1.75rem; margin-right: 0.35rem; border-top: 2px dashed var(--mark); vertical-align: middle; }
+
+.methods { display: grid; gap: 2.5rem; padding-block: clamp(3rem, 7vw, 5.5rem); }
+.methods section { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1rem 3rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+.methods header { display: grid; gap: 0.25rem; align-content: start; }
+.methods header p, .methods header code { color: var(--soft); }
+.methods dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; }
+.methods dt { font: 600 0.9375rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.methods dd { color: var(--soft); }
+
+.use { background: var(--band); padding-block: clamp(3rem, 7vw, 5rem); }
+.use .wrap { display: grid; gap: 2.5rem; }
+.use p { color: var(--soft); }
+.lead { display: grid; grid-template-columns: minmax(0, 1.8fr) 1fr; gap: 1.5rem 3rem; align-items: center; }
+.lead > div { display: grid; gap: 0.75rem; justify-items: start; }
+.pair { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; }
+.pair article { display: grid; grid-template-rows: auto auto 1fr; gap: 0.75rem; min-width: 0; }
+.term { font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.35; }
+.term code { font-family: inherit; }
+.term b { color: #fbbf24; font-weight: 600; }
+
+.start { display: grid; grid-template-columns: 1fr minmax(0, 1.4fr); gap: 1.5rem 3rem; align-items: center; padding-block: clamp(3rem, 7vw, 5rem); }
+.start > div:first-child { display: grid; gap: 0.75rem; }
+.install { display: grid; gap: 0.75rem; justify-items: end; min-width: 0; }
+.install pre { width: 100%; }
+
+.limits { display: grid; gap: 1.75rem; padding-bottom: clamp(3rem, 7vw, 5rem); }
+.limits dl > div { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 0.25rem 3rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.limits dt { font-weight: 700; }
+.limits dd { max-width: 42rem; color: var(--soft); }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; padding-block: 1.75rem 3rem; border-top: 1px solid var(--line); font-size: 1rem; }
+.foot p { max-width: 32rem; color: var(--soft); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+
+@media (max-width: 60rem) {
+  .hero, .lead, .pair, .start, .methods section { grid-template-columns: minmax(0, 1fr); }
+  .top nav { order: 3; width: 100%; }
+  /* Dar ekranda kuyular yatar, dolgu soldan sağa okunur. */
+  .dams { grid-template-columns: minmax(0, 1fr); --gap: 0.6rem; }
+  .dams li { grid-template: "name well value" auto "cap well value" auto / 7rem minmax(0, 1fr) 4.25rem; gap: 0 0.75rem; }
+  .name { grid-area: name; }
+  .cap { grid-area: cap; }
+  .dams strong { grid-area: value; align-self: center; text-align: right; font-size: 1.25rem; }
+  .well { grid-area: well; margin: 0; border: 2px solid var(--ink); border-right: 0; background-position: left; background-size: calc(var(--f) * 1%) 100%; }
+  .well::after { inset: calc(var(--gap) / -2 - 2px) auto calc(var(--gap) / -2 - 2px) var(--total); border-top: 0; border-left: 2px dashed var(--mark); }
+}
+@media (max-width: 38rem) {
+  .top { column-gap: 0.5rem; }
+  .brand { gap: 0.4rem; font-size: 1rem; }
+  .top button { padding-inline: 0.75rem; font-size: 1rem; }
+  .top nav { justify-content: space-between; gap: 0; font-size: 1rem; }
+  .methods dl, .limits dl > div { grid-template-columns: minmax(0, 1fr); }
+  pre { padding: 1rem; }
+}
